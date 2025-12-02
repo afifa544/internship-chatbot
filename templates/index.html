@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staxtech Internship FAQ Chatbot</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .chat-container {
+            display: flex;
+            gap: 20px;
+            height: 600px;
+        }
+
+        .sidebar {
+            width: 300px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .sidebar h2 {
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #6a11cb;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            padding: 12px 15px;
+            background: #f0f4ff;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid #e0e7ff;
+        }
+
+        .faq-item:hover {
+            background: #6a11cb;
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .chat-box {
+            flex: 1;
+            background: white;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: linear-gradient(90deg, #6a11cb, #2575fc);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f8fafc;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            display: flex;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .user-message {
+            justify-content: flex-end;
+        }
+
+        .bot-message {
+            justify-content: flex-start;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 12px 18px;
+            border-radius: 18px;
+            word-wrap: break-word;
+            line-height: 1.5;
+        }
+
+        .user-message .message-content {
+            background: #6a11cb;
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .bot-message .message-content {
+            background: white;
+            color: #333;
+            border: 1px solid #e0e7ff;
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .chat-input {
+            padding: 20px;
+            border-top: 1px solid #e0e7ff;
+            display: flex;
+            gap: 10px;
+            background: white;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid #e0e7ff;
+            border-radius: 12px;
+            font-size: 16px;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        input:focus {
+            border-color: #6a11cb;
+        }
+
+        button {
+            padding: 12px 30px;
+            background: linear-gradient(90deg, #6a11cb, #2575fc);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        .typing {
+            padding: 10px;
+            color: #666;
+            font-style: italic;
+            display: none;
+        }
+
+        .bot-icon {
+            width: 35px;
+            height: 35px;
+            background: #6a11cb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            color: white;
+        }
+
+        .user-icon {
+            width: 35px;
+            height: 35px;
+            background: #2575fc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 10px;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-robot"></i> Staxtech Internship FAQ Assistant</h1>
+            <p>Ask me anything about the internship program!</p>
+        </div>
+
+        <div class="chat-container">
+            <div class="sidebar">
+                <h2><i class="fas fa-star"></i> Quick Questions</h2>
+                <div class="faq-list">
+                    <div class="faq-item" onclick="sendQuestion('How do I apply for the internship?')">
+                        <i class="fas fa-file-alt"></i> How to apply?
+                    </div>
+                    <div class="faq-item" onclick="sendQuestion('Is this internship paid?')">
+                        <i class="fas fa-money-bill-wave"></i> Is it paid?
+                    </div>
+                    <div class="faq-item" onclick="sendQuestion('What domains are available?')">
+                        <i class="fas fa-laptop-code"></i> Available domains
+                    </div>
+                    <div class="faq-item" onclick="sendQuestion('What is the duration?')">
+                        <i class="fas fa-calendar-alt"></i> Internship duration
+                    </div>
+                    <div class="faq-item" onclick="sendQuestion('What is the deadline?')">
+                        <i class="fas fa-clock"></i> Application deadline
+                    </div>
+                    <div class="faq-item" onclick="sendQuestion('Eligibility criteria?')">
+                        <i class="fas fa-graduation-cap"></i> Eligibility
+                    </div>
+                    <div class="faq-item" onclick="sendQuestion('What is the stipend amount?')">
+                        <i class="fas fa-wallet"></i> Stipend details
+                    </div>
+                    <div class="faq-item" onclick="sendQuestion('Can I work remotely?')">
+                        <i class="fas fa-home"></i> Remote work option
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-box">
+                <div class="chat-header">
+                    <h2><i class="fas fa-comments"></i> Chat with Assistant</h2>
+                    <p>Real-time answers to your questions</p>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot-message">
+                        <div class="bot-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <strong>Hello! 👋</strong><br>
+                            I'm your Staxtech Internship Assistant. I can help you with:
+                            <ul style="margin-top: 8px; padding-left: 20px;">
+                                <li>Application process</li>
+                                <li>Eligibility criteria</li>
+                                <li>Available domains</li>
+                                <li>Stipend details</li>
+                                <li>Deadlines & duration</li>
+                            </ul>
+                            Click any question on the left or type your own!
+                        </div>
+                    </div>
+                </div>
+
+                <div class="typing" id="typingIndicator">
+                    <i class="fas fa-ellipsis-h"></i> Assistant is typing...
+                </div>
+
+                <div class="chat-input">
+                    <input type="text" id="userInput" placeholder="Type your question here..." onkeypress="handleEnter(event)">
+                    <button onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i> Send
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const chatMessages = document.getElementById('chatMessages');
+        const userInput = document.getElementById('userInput');
+        const typingIndicator = document.getElementById('typingIndicator');
+
+        function addMessage(message, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user-message' : 'bot-message'}`;
+            
+            const iconDiv = document.createElement('div');
+            iconDiv.className = isUser ? 'user-icon' : 'bot-icon';
+            iconDiv.innerHTML = isUser ? '<i class="fas fa-user"></i>' : '<i class="fas fa-robot"></i>';
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+            contentDiv.innerHTML = message.replace(/\n/g, '<br>');
+            
+            if (isUser) {
+                messageDiv.appendChild(contentDiv);
+                messageDiv.appendChild(iconDiv);
+            } else {
+                messageDiv.appendChild(iconDiv);
+                messageDiv.appendChild(contentDiv);
+            }
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function showTyping() {
+            typingIndicator.style.display = 'block';
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function hideTyping() {
+            typingIndicator.style.display = 'none';
+        }
+
+        function sendMessage() {
+            const message = userInput.value.trim();
+            if (!message) return;
+            
+            addMessage(message, true);
+            userInput.value = '';
+            
+            showTyping();
+            
+            fetch('/chat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ message: message })
+            })
+            .then(response => response.json())
+            .then(data => {
+                hideTyping();
+                setTimeout(() => {
+                    addMessage(data.response);
+                }, 300);
+            })
+            .catch(error => {
+                hideTyping();
+                addMessage("Sorry, I'm having trouble responding. Please try again.");
+                console.error('Error:', error);
+            });
+        }
+
+        function sendQuestion(question) {
+            userInput.value = question;
+            sendMessage();
+        }
+
+        function handleEnter(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // Add some sample conversation
+        setTimeout(() => {
+            addMessage("💡 <strong>Pro Tip:</strong> You can ask about:<br>" +
+                      "• 'What projects will I work on?'<br>" +
+                      "• 'Is certificate provided?'<br>" +
+                      "• 'What is the selection process?'");
+        }, 1000);
+    </script>
+</body>
+</html>
